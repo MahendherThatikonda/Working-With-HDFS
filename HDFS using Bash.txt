@@ -1,0 +1,696 @@
+~ $ cd
+~ $ ll
+total 34
+drwx------ 2 mth168 supergroup     0 Jul 17 12:30 ./
+drwxr-xr-x 1 root   root        4096 Jul 22 15:12 ../
+-rwx------ 1 mth168 supergroup   627 Jul 17 12:47 .bash_history*
+-rw-r--r-- 1 root   root        3842 Jul 22 15:12 .bashrc
+drwx------ 2 mth168 supergroup     0 Jul 17 12:34 .ipynb_checkpoints/
+drwx------ 2 mth168 supergroup     0 Jul 17 12:30 .jupyter/
+-rwx------ 1 mth168 supergroup   617 Jul 17 12:36 Untitled.ipynb*
+drwx------ 2 mth168 supergroup     0 Jul 17 12:44 abc123/
+-rwx------ 1 mth168 supergroup   974 Jul 17 12:38 bash.sh*
+-rwx------ 1 mth168 supergroup   936 Jul 22 15:14 hdfs.sh*
+-rwx------ 1 mth168 supergroup 21562 Jul 18 16:34 notebook.ipynb*
+~ $ ls
+Untitled.ipynb  abc123  bash.sh  hdfs.sh  notebook.ipynb
+~ $ ls -l
+total 25
+-rwx------ 1 mth168 supergroup   617 Jul 17 12:36 Untitled.ipynb
+drwx------ 2 mth168 supergroup     0 Jul 17 12:44 abc123
+-rwx------ 1 mth168 supergroup   974 Jul 17 12:38 bash.sh
+-rwx------ 1 mth168 supergroup   936 Jul 22 15:14 hdfs.sh
+-rwx------ 1 mth168 supergroup 21562 Jul 18 16:34 notebook.ipynb
+~ $ ls -al
+total 34
+drwx------ 2 mth168 supergroup     0 Jul 17 12:30 .
+drwxr-xr-x 1 root   root        4096 Jul 22 15:12 ..
+-rwx------ 1 mth168 supergroup   627 Jul 17 12:47 .bash_history
+-rw-r--r-- 1 root   root        3842 Jul 22 15:12 .bashrc
+drwx------ 2 mth168 supergroup     0 Jul 17 12:34 .ipynb_checkpoints
+drwx------ 2 mth168 supergroup     0 Jul 17 12:30 .jupyter
+-rwx------ 1 mth168 supergroup   617 Jul 17 12:36 Untitled.ipynb
+drwx------ 2 mth168 supergroup     0 Jul 17 12:44 abc123
+-rwx------ 1 mth168 supergroup   974 Jul 17 12:38 bash.sh
+-rwx------ 1 mth168 supergroup   936 Jul 22 15:14 hdfs.sh
+-rwx------ 1 mth168 supergroup 21562 Jul 18 16:34 notebook.ipynb
+~ $ NAME=mth168
+~ $ echo $NAME
+mth168
+~ $ ECHO name
+bash: ECHO: command not found
+~ $ echo NAME
+NAME
+~ $ hdfs dfs -ls /data/
+Found 5 items
+drwxr-xr-x   - jsw93 jsw93          0 2025-07-10 22:09 /data/crime
+drwxr-xr-x   - jsw93 jsw93          0 2025-07-10 22:10 /data/fraud
+drwxr-xr-x   - jsw93 jsw93          0 2025-07-10 22:09 /data/helloworld
+drwxr-xr-x   - jsw93 jsw93          0 2025-07-10 22:10 /data/ml
+drwxr-xr-x   - jsw93 jsw93          0 2025-07-10 22:09 /data/openflights
+~ $ hdfs dfs -ls /data/crime
+Found 3 items
+-rw-r--r--   3 jsw93 jsw93   75051678 2025-07-10 22:09 /data/crime/sampleSubmission.csv
+-rw-r--r--   3 jsw93 jsw93   90996610 2025-07-10 22:09 /data/crime/test.csv
+-rw-r--r--   3 jsw93 jsw93  127433651 2025-07-10 22:09 /data/crime/train.csv
+~ $ hdfs
+Usage: hdfs [OPTIONS] SUBCOMMAND [SUBCOMMAND OPTIONS]
+
+  OPTIONS is none or any of:
+
+--buildpaths                       attempt to add class files from build tree
+--config dir                       Hadoop config directory
+--daemon (start|status|stop)       operate on a daemon
+--debug                            turn on shell script debug mode
+--help                             usage information
+--hostnames list[,of,host,names]   hosts to use in worker mode
+--hosts filename                   list of hosts to use in worker mode
+--loglevel level                   set the log4j level for this command
+--workers                          turn on worker mode
+
+  SUBCOMMAND is one of:
+
+
+    Admin Commands:
+
+cacheadmin           configure the HDFS cache
+crypto               configure HDFS encryption zones
+debug                run a Debug Admin to execute HDFS debug commands
+dfsadmin             run a DFS admin client
+dfsrouteradmin       manage Router-based federation
+ec                   run a HDFS ErasureCoding CLI
+fsck                 run a DFS filesystem checking utility
+haadmin              run a DFS HA admin client
+jmxget               get JMX exported values from NameNode or DataNode.
+oev                  apply the offline edits viewer to an edits file
+oiv                  apply the offline fsimage viewer to an fsimage
+oiv_legacy           apply the offline fsimage viewer to a legacy fsimage
+storagepolicies      list/get/set/satisfyStoragePolicy block storage policies
+
+    Client Commands:
+
+classpath            prints the class path needed to get the hadoop jar and the required libraries
+dfs                  run a filesystem command on the file system
+envvars              display computed Hadoop environment variables
+fetchdt              fetch a delegation token from the NameNode
+getconf              get config values from configuration
+groups               get the groups which users belong to
+lsSnapshottableDir   list all snapshottable dirs owned by the current user
+snapshotDiff         diff two snapshots of a directory or diff the current directory contents with a snapshot
+version              print the version
+
+    Daemon Commands:
+
+balancer             run a cluster balancing utility
+datanode             run a DFS datanode
+dfsrouter            run the DFS router
+diskbalancer         Distributes data evenly among disks on a given node
+httpfs               run HttpFS server, the HDFS HTTP Gateway
+journalnode          run the DFS journalnode
+mover                run a utility to move block replicas across storage types
+namenode             run the DFS namenode
+nfs3                 run an NFS version 3 gateway
+portmap              run a portmap service
+secondarynamenode    run the DFS secondary namenode
+sps                  run external storagepolicysatisfier
+zkfc                 run the ZK Failover Controller daemon
+
+SUBCOMMAND may print help when invoked w/o parameters or with -h.
+~ $ hdfs --help
+Usage: hdfs [OPTIONS] SUBCOMMAND [SUBCOMMAND OPTIONS]
+
+  OPTIONS is none or any of:
+
+--buildpaths                       attempt to add class files from build tree
+--config dir                       Hadoop config directory
+--daemon (start|status|stop)       operate on a daemon
+--debug                            turn on shell script debug mode
+--help                             usage information
+--hostnames list[,of,host,names]   hosts to use in worker mode
+--hosts filename                   list of hosts to use in worker mode
+--loglevel level                   set the log4j level for this command
+--workers                          turn on worker mode
+
+  SUBCOMMAND is one of:
+
+
+    Admin Commands:
+
+cacheadmin           configure the HDFS cache
+crypto               configure HDFS encryption zones
+debug                run a Debug Admin to execute HDFS debug commands
+dfsadmin             run a DFS admin client
+dfsrouteradmin       manage Router-based federation
+ec                   run a HDFS ErasureCoding CLI
+fsck                 run a DFS filesystem checking utility
+haadmin              run a DFS HA admin client
+jmxget               get JMX exported values from NameNode or DataNode.
+oev                  apply the offline edits viewer to an edits file
+oiv                  apply the offline fsimage viewer to an fsimage
+oiv_legacy           apply the offline fsimage viewer to a legacy fsimage
+storagepolicies      list/get/set/satisfyStoragePolicy block storage policies
+
+    Client Commands:
+
+classpath            prints the class path needed to get the hadoop jar and the required libraries
+dfs                  run a filesystem command on the file system
+envvars              display computed Hadoop environment variables
+fetchdt              fetch a delegation token from the NameNode
+getconf              get config values from configuration
+groups               get the groups which users belong to
+lsSnapshottableDir   list all snapshottable dirs owned by the current user
+snapshotDiff         diff two snapshots of a directory or diff the current directory contents with a snapshot
+version              print the version
+
+    Daemon Commands:
+
+balancer             run a cluster balancing utility
+datanode             run a DFS datanode
+dfsrouter            run the DFS router
+diskbalancer         Distributes data evenly among disks on a given node
+journalnode          run the DFS journalnode
+mover                run a utility to move block replicas across storage types
+namenode             run the DFS namenode
+nfs3                 run an NFS version 3 gateway
+portmap              run a portmap service
+secondarynamenode    run the DFS secondary namenode
+sps                  run external storagepolicysatisfier
+zkfc                 run the ZK Failover Controller daemon
+
+SUBCOMMAND may print help when invoked w/o parameters or with -h.
+~ $ hdfs dfs
+Usage: hadoop fs [generic options]
+        [-appendToFile <localsrc> ... <dst>]
+        [-cat [-ignoreCrc] <src> ...]
+        [-checksum [-v] <src> ...]
+        [-chgrp [-R] GROUP PATH...]
+        [-chmod [-R] <MODE[,MODE]... | OCTALMODE> PATH...]
+        [-chown [-R] [OWNER][:[GROUP]] PATH...]
+        [-concat <target path> <src path> <src path> ...]
+        [-copyFromLocal [-f] [-p] [-l] [-d] [-t <thread count>] [-q <thread pool queue size>] <localsrc> ... <dst>]
+        [-copyToLocal [-f] [-p] [-crc] [-ignoreCrc] [-t <thread count>] [-q <thread pool queue size>] <src> ... <localdst>]
+        [-count [-q] [-h] [-v] [-t [<storage type>]] [-u] [-x] [-e] [-s] <path> ...]
+        [-cp [-f] [-p | -p[topax]] [-d] [-t <thread count>] [-q <thread pool queue size>] <src> ... <dst>]
+        [-createSnapshot <snapshotDir> [<snapshotName>]]
+        [-deleteSnapshot <snapshotDir> <snapshotName>]
+        [-df [-h] [<path> ...]]
+        [-du [-s] [-h] [-v] [-x] <path> ...]
+        [-expunge [-immediate] [-fs <path>]]
+        [-find <path> ... <expression> ...]
+        [-get [-f] [-p] [-crc] [-ignoreCrc] [-t <thread count>] [-q <thread pool queue size>] <src> ... <localdst>]
+        [-getfacl [-R] <path>]
+        [-getfattr [-R] {-n name | -d} [-e en] <path>]
+        [-getmerge [-nl] [-skip-empty-file] <src> <localdst>]
+        [-head <file>]
+        [-help [cmd ...]]
+        [-ls [-C] [-d] [-h] [-q] [-R] [-t] [-S] [-r] [-u] [-e] [<path> ...]]
+        [-mkdir [-p] <path> ...]
+        [-moveFromLocal [-f] [-p] [-l] [-d] <localsrc> ... <dst>]
+        [-moveToLocal <src> <localdst>]
+        [-mv <src> ... <dst>]
+        [-put [-f] [-p] [-l] [-d] [-t <thread count>] [-q <thread pool queue size>] <localsrc> ... <dst>]
+        [-renameSnapshot <snapshotDir> <oldName> <newName>]
+        [-rm [-f] [-r|-R] [-skipTrash] [-safely] <src> ...]
+        [-rmdir [--ignore-fail-on-non-empty] <dir> ...]
+        [-setfacl [-R] [{-b|-k} {-m|-x <acl_spec>} <path>]|[--set <acl_spec> <path>]]
+        [-setfattr {-n name [-v value] | -x name} <path>]
+        [-setrep [-R] [-w] <rep> <path> ...]
+        [-stat [format] <path> ...]
+        [-tail [-f] [-s <sleep interval>] <file>]
+        [-test -[defswrz] <path>]
+        [-text [-ignoreCrc] <src> ...]
+        [-touch [-a] [-m] [-t TIMESTAMP (yyyyMMdd:HHmmss) ] [-c] <path> ...]
+        [-touchz <path> ...]
+        [-truncate [-w] <length> <path> ...]
+        [-usage [cmd ...]]
+
+Generic options supported are:
+-conf <configuration file>        specify an application configuration file
+-D <property=value>               define a value for a given property
+-fs <file:///|hdfs://namenode:port> specify default filesystem URL to use, overrides 'fs.defaultFS' property from configurations.
+-jt <local|resourcemanager:port>  specify a ResourceManager
+-files <file1,...>                specify a comma-separated list of files to be copied to the map reduce cluster
+-libjars <jar1,...>               specify a comma-separated list of jar files to be included in the classpath
+-archives <archive1,...>          specify a comma-separated list of archives to be unarchived on the compute machines
+
+The general command line syntax is:
+command [genericOptions] [commandOptions]
+
+~ $ hdfs dfs -ls /data/
+Found 5 items
+drwxr-xr-x   - jsw93 jsw93          0 2025-07-10 22:09 /data/crime
+drwxr-xr-x   - jsw93 jsw93          0 2025-07-10 22:10 /data/fraud
+drwxr-xr-x   - jsw93 jsw93          0 2025-07-10 22:09 /data/helloworld
+drwxr-xr-x   - jsw93 jsw93          0 2025-07-10 22:10 /data/ml
+drwxr-xr-x   - jsw93 jsw93          0 2025-07-10 22:09 /data/openflights
+~ $ hdfs dfs -ls /
+Found 3 items
+drwxr-xr-x   - jsw93 jsw93               0 2025-07-10 22:10 /data
+drwxrwxrwx   - root  supergroup          0 2025-07-21 18:30 /tmp
+drwxr-xr-x   - root  supergroup          0 2025-07-22 14:57 /user
+~ $ hdfs dfs -ls /user/
+Found 83 items
+drwx------   - ajo206 ajo206              0 2025-07-09 15:15 /user/ajo206
+drwx------   - ath162 ath162              0 2025-07-09 15:22 /user/ath162
+drwx------   - bba105 bba105              0 2025-07-22 10:56 /user/bba105
+drwx------   - bmh93  bmh93               0 2025-07-09 15:14 /user/bmh93
+drwx------   - bva41  bva41               0 2025-07-19 12:06 /user/bva41
+drwx------   - bwo28  bwo28               0 2025-07-22 11:56 /user/bwo28
+drwx------   - cch155 cch155              0 2025-07-09 15:08 /user/cch155
+drwx------   - cli193 cli193              0 2025-07-22 15:17 /user/cli193
+drwx------   - czh96  czh96               0 2025-07-08 16:38 /user/czh96
+drwx------   - czh99  czh99               0 2025-07-15 13:20 /user/czh99
+drwx------   - dew44  dew44               0 2025-07-09 15:17 /user/dew44
+drwx------   - dew59  dew59               0 2025-07-09 15:10 /user/dew59
+drwx------   - dgo73  dgo73               0 2025-07-18 12:09 /user/dgo73
+drwx------   - ebr126 ebr126              0 2025-07-21 15:21 /user/ebr126
+drwx------   - efr58  efr58               0 2025-07-09 15:13 /user/efr58
+drwx------   - eho102 eho102              0 2025-07-19 16:22 /user/eho102
+drwx------   - esc58  esc58               0 2025-07-17 14:26 /user/esc58
+drwx------   - fhi16  fhi16               0 2025-07-12 22:18 /user/fhi16
+drwx------   - hch209 hch209              0 2025-07-09 15:07 /user/hch209
+drwx------   - hha146 hha146              0 2025-07-08 16:38 /user/hha146
+drwxr-xr-x   - root   supergroup          0 2025-07-08 16:01 /user/hive
+drwx------   - jal270 jal270              0 2025-07-22 14:57 /user/jal270
+drwx------   - jbr268 jbr268              0 2025-07-09 15:06 /user/jbr268
+drwx------   - jel135 jel135              0 2025-07-09 15:10 /user/jel135
+drwx------   - jgr217 jgr217              0 2025-07-09 15:14 /user/jgr217
+drwx------   - jka162 jka162              0 2025-07-12 22:19 /user/jka162
+drwx------   - jmc734 jmc734              0 2025-07-09 15:28 /user/jmc734
+drwx------   - jni61  jni61               0 2025-07-09 15:19 /user/jni61
+drwx------   - joc33  joc33               0 2025-07-17 14:42 /user/joc33
+drwx------   - jpi72  jpi72               0 2025-07-22 12:26 /user/jpi72
+drwx------   - jsw93  jsw93               0 2025-07-22 09:02 /user/jsw93
+drwx------   - jvo38  jvo38               0 2025-07-14 11:03 /user/jvo38
+drwx------   - jwa377 jwa377              0 2025-07-09 15:28 /user/jwa377
+drwx------   - kjh137 kjh137              0 2025-07-22 11:29 /user/kjh137
+drwx------   - kmu97  kmu97               0 2025-07-09 15:19 /user/kmu97
+drwx------   - lhy21  lhy21               0 2025-07-14 13:27 /user/lhy21
+drwx------   - lzh212 lzh212              0 2025-07-22 12:39 /user/lzh212
+drwx------   - man167 man167              0 2025-07-21 09:44 /user/man167
+drwx------   - mbl80  mbl80               0 2025-07-20 18:57 /user/mbl80
+drwx------   - mca231 mca231              0 2025-07-15 15:11 /user/mca231
+drwx------   - mdh145 mdh145              0 2025-07-22 14:38 /user/mdh145
+drwx------   - mge56  mge56               0 2025-07-09 15:13 /user/mge56
+drwx------   - mke131 mke131              0 2025-07-09 14:55 /user/mke131
+drwx------   - msa327 msa327              0 2025-07-09 14:56 /user/msa327
+drwx------   - mtc58  mtc58               0 2025-07-22 15:26 /user/mtc58
+drwx------   - mth168 mth168              0 2025-07-17 12:30 /user/mth168
+drwx------   - mws80  mws80               0 2025-07-21 22:41 /user/mws80
+drwx------   - nra109 nra109              0 2025-07-09 15:20 /user/nra109
+drwx------   - nsu78  nsu78               0 2025-07-20 21:22 /user/nsu78
+drwx------   - oga29  oga29               0 2025-07-09 15:27 /user/oga29
+drwx------   - oma102 oma102              0 2025-07-09 15:04 /user/oma102
+drwx------   - pda93  pda93               0 2025-07-09 14:54 /user/pda93
+drwx------   - pna47  pna47               0 2025-07-15 11:29 /user/pna47
+drwx------   - qli82  qli82               0 2025-07-21 23:50 /user/qli82
+drwx------   - rle105 rle105              0 2025-07-21 20:57 /user/rle105
+drwx------   - rra168 rra168              0 2025-07-09 15:21 /user/rra168
+drwx------   - rsh224 rsh224              0 2025-07-09 15:22 /user/rsh224
+drwx------   - sau32  sau32               0 2025-07-09 15:05 /user/sau32
+drwx------   - sco245 sco245              0 2025-07-14 17:03 /user/sco245
+drwx------   - sds74  sds74               0 2025-07-22 11:37 /user/sds74
+drwx------   - sgr157 sgr157              0 2025-07-12 22:19 /user/sgr157
+drwx------   - sha418 sha418              0 2025-07-22 11:31 /user/sha418
+drwx------   - sva98  sva98               0 2025-07-09 15:23 /user/sva98
+drwx------   - swa257 swa257              0 2025-07-09 15:29 /user/swa257
+drwx------   - thu81  thu81               0 2025-07-09 15:15 /user/thu81
+drwx------   - tlm71  tlm71               0 2025-07-22 11:43 /user/tlm71
+drwx------   - tti51  tti51               0 2025-07-22 11:38 /user/tti51
+drwx------   - vra69  vra69               0 2025-07-09 15:04 /user/vra69
+drwx------   - wko20  wko20               0 2025-07-22 15:26 /user/wko20
+drwx------   - yca54  yca54               0 2025-07-09 15:07 /user/yca54
+drwx------   - ych244 ych244              0 2025-07-09 15:08 /user/ych244
+drwx------   - yly26  yly26               0 2025-07-22 15:13 /user/yly26
+drwx------   - yly27  yly27               0 2025-07-08 16:38 /user/yly27
+drwx------   - yly28  yly28               0 2025-07-10 23:18 /user/yly28
+drwx------   - yma118 yma118              0 2025-07-22 11:32 /user/yma118
+drwx------   - yme41  yme41               0 2025-07-22 11:27 /user/yme41
+drwx------   - ywu97  ywu97               0 2025-07-15 11:31 /user/ywu97
+drwx------   - yxi72  yxi72               0 2025-07-09 15:25 /user/yxi72
+drwx------   - yxi75  yxi75               0 2025-07-22 15:16 /user/yxi75
+drwx------   - yya170 yya170              0 2025-07-22 05:53 /user/yya170
+drwx------   - zly14  zly14               0 2025-07-09 15:17 /user/zly14
+drwx------   - zwa113 zwa113              0 2025-07-09 15:24 /user/zwa113
+drwx------   - zzo16  zzo16               0 2025-07-22 15:24 /user/zzo16
+~ $ hdfs dfs -ls /data/
+Found 5 items
+drwxr-xr-x   - jsw93 jsw93          0 2025-07-10 22:09 /data/crime
+drwxr-xr-x   - jsw93 jsw93          0 2025-07-10 22:10 /data/fraud
+drwxr-xr-x   - jsw93 jsw93          0 2025-07-10 22:09 /data/helloworld
+drwxr-xr-x   - jsw93 jsw93          0 2025-07-10 22:10 /data/ml
+drwxr-xr-x   - jsw93 jsw93          0 2025-07-10 22:09 /data/openflights
+~ $ hdfs dfs -ls /data/helloworld/
+Found 16 items
+-rw-r--r--   3 jsw93 jsw93        120 2025-07-10 22:09 /data/helloworld/part-i-00000
+-rw-r--r--   3 jsw93 jsw93        120 2025-07-10 22:09 /data/helloworld/part-i-00001
+-rw-r--r--   3 jsw93 jsw93        120 2025-07-10 22:09 /data/helloworld/part-i-00002
+-rw-r--r--   3 jsw93 jsw93        120 2025-07-10 22:09 /data/helloworld/part-i-00003
+-rw-r--r--   3 jsw93 jsw93        120 2025-07-10 22:09 /data/helloworld/part-i-00004
+-rw-r--r--   3 jsw93 jsw93        120 2025-07-10 22:09 /data/helloworld/part-i-00005
+-rw-r--r--   3 jsw93 jsw93        120 2025-07-10 22:09 /data/helloworld/part-i-00006
+-rw-r--r--   3 jsw93 jsw93        120 2025-07-10 22:09 /data/helloworld/part-i-00007
+-rw-r--r--   3 jsw93 jsw93        120 2025-07-10 22:09 /data/helloworld/part-i-00008
+-rw-r--r--   3 jsw93 jsw93        120 2025-07-10 22:09 /data/helloworld/part-i-00009
+-rw-r--r--   3 jsw93 jsw93        120 2025-07-10 22:09 /data/helloworld/part-i-00010
+-rw-r--r--   3 jsw93 jsw93        120 2025-07-10 22:09 /data/helloworld/part-i-00011
+-rw-r--r--   3 jsw93 jsw93        120 2025-07-10 22:09 /data/helloworld/part-i-00012
+-rw-r--r--   3 jsw93 jsw93        120 2025-07-10 22:09 /data/helloworld/part-i-00013
+-rw-r--r--   3 jsw93 jsw93        120 2025-07-10 22:09 /data/helloworld/part-i-00014
+-rw-r--r--   3 jsw93 jsw93        120 2025-07-10 22:09 /data/helloworld/part-i-00015
+~ $ hdfs dfs -cp /data/helloworld/ /user/$NAME/
+~ $ hdfs dfs -ls /user/$NAME$/
+ls: `/user/mth168$/': No such file or directory
+~ $ hdfs dfs -ls /user/$NAME/
+Found 1 items
+drwxr-xr-x   - mth168 mth168          0 2025-07-22 15:29 /user/mth168/helloworld
+~ $ hdfs dfs -ls /user/$NAME/helloworld/
+Found 16 items
+-rw-r--r--   3 mth168 mth168        120 2025-07-22 15:29 /user/mth168/helloworld/part-i-00000
+-rw-r--r--   3 mth168 mth168        120 2025-07-22 15:29 /user/mth168/helloworld/part-i-00001
+-rw-r--r--   3 mth168 mth168        120 2025-07-22 15:29 /user/mth168/helloworld/part-i-00002
+-rw-r--r--   3 mth168 mth168        120 2025-07-22 15:29 /user/mth168/helloworld/part-i-00003
+-rw-r--r--   3 mth168 mth168        120 2025-07-22 15:29 /user/mth168/helloworld/part-i-00004
+-rw-r--r--   3 mth168 mth168        120 2025-07-22 15:29 /user/mth168/helloworld/part-i-00005
+-rw-r--r--   3 mth168 mth168        120 2025-07-22 15:29 /user/mth168/helloworld/part-i-00006
+-rw-r--r--   3 mth168 mth168        120 2025-07-22 15:29 /user/mth168/helloworld/part-i-00007
+-rw-r--r--   3 mth168 mth168        120 2025-07-22 15:29 /user/mth168/helloworld/part-i-00008
+-rw-r--r--   3 mth168 mth168        120 2025-07-22 15:29 /user/mth168/helloworld/part-i-00009
+-rw-r--r--   3 mth168 mth168        120 2025-07-22 15:29 /user/mth168/helloworld/part-i-00010
+-rw-r--r--   3 mth168 mth168        120 2025-07-22 15:29 /user/mth168/helloworld/part-i-00011
+-rw-r--r--   3 mth168 mth168        120 2025-07-22 15:29 /user/mth168/helloworld/part-i-00012
+-rw-r--r--   3 mth168 mth168        120 2025-07-22 15:29 /user/mth168/helloworld/part-i-00013
+-rw-r--r--   3 mth168 mth168        120 2025-07-22 15:29 /user/mth168/helloworld/part-i-00014
+-rw-r--r--   3 mth168 mth168        120 2025-07-22 15:29 /user/mth168/helloworld/part-i-00015
+~ $ hdfs dfs -cat /user/$NAME/helloworld/part-i-00000
+Hello world
+Hello world
+Hello world
+Hello world
+Hello world
+Hello world
+Hello world
+Hello world
+Hello world
+Hello world
+~ $ hdfs dfs -copyToLocal /user/$NAME/helloworld/part-i-00000 ~/part-i-00000
+~ $ ll ~/
+total 34
+drwx------ 2 mth168 supergroup     0 Jul 17 12:30 ./
+drwxr-xr-x 1 root   root        4096 Jul 22 15:12 ../
+-rwx------ 1 mth168 supergroup   627 Jul 17 12:47 .bash_history*
+-rw-r--r-- 1 root   root        3842 Jul 22 15:12 .bashrc
+drwx------ 2 mth168 supergroup     0 Jul 17 12:34 .ipynb_checkpoints/
+drwx------ 2 mth168 supergroup     0 Jul 17 12:30 .jupyter/
+-rwx------ 1 mth168 supergroup   617 Jul 17 12:36 Untitled.ipynb*
+drwx------ 2 mth168 supergroup     0 Jul 17 12:44 abc123/
+-rwx------ 1 mth168 supergroup   974 Jul 17 12:38 bash.sh*
+-rwx------ 1 mth168 supergroup   936 Jul 22 15:14 hdfs.sh*
+-rwx------ 1 mth168 supergroup 21562 Jul 18 16:34 notebook.ipynb*
+-rwx------ 1 mth168 supergroup   120 Jul 22 15:33 part-i-00000*
+~ $ ll ~/
+total 34
+drwx------ 2 mth168 supergroup     0 Jul 17 12:30 ./
+drwxr-xr-x 1 root   root        4096 Jul 22 15:12 ../
+-rwx------ 1 mth168 supergroup   627 Jul 17 12:47 .bash_history*
+-rw-r--r-- 1 root   root        3842 Jul 22 15:12 .bashrc
+drwx------ 2 mth168 supergroup     0 Jul 17 12:34 .ipynb_checkpoints/
+drwx------ 2 mth168 supergroup     0 Jul 17 12:30 .jupyter/
+-rwx------ 1 mth168 supergroup   617 Jul 17 12:36 Untitled.ipynb*
+drwx------ 2 mth168 supergroup     0 Jul 17 12:44 abc123/
+-rwx------ 1 mth168 supergroup   974 Jul 17 12:38 bash.sh*
+-rwx------ 1 mth168 supergroup   936 Jul 22 15:14 hdfs.sh*
+-rwx------ 1 mth168 supergroup 21562 Jul 18 16:34 notebook.ipynb*
+-rwx------ 1 mth168 supergroup   120 Jul 22 15:33 part-i-00000*
+~ $ cat ~/part-i-00000
+Hello world
+Hello world
+Hello world
+Hello world
+Hello world
+Hello world
+Hello world
+Hello world
+Hello world
+Hello world
+~ $ hdfs dfs -rm -r /user/$NAME/helloworld/
+Deleted /user/mth168/helloworld
+~ $ hdfs dfs -ls /user/$NAME/
+~ $ mkdir -p /tmp/data/
+~ $ hdfs dfs -copyToLocal /data/helloworld /tmp/data/helloworld
+~ $ 
+~ $ ls -al /tmp/data/helloworld/
+total 72
+drwxr-xr-x 2 mth168 supergroup 4096 Jul 22 15:38 .
+drwxr-xr-x 3 mth168 supergroup 4096 Jul 22 15:38 ..
+-rw-r--r-- 1 mth168 supergroup  120 Jul 22 15:38 part-i-00000
+-rw-r--r-- 1 mth168 supergroup  120 Jul 22 15:38 part-i-00001
+-rw-r--r-- 1 mth168 supergroup  120 Jul 22 15:38 part-i-00002
+-rw-r--r-- 1 mth168 supergroup  120 Jul 22 15:38 part-i-00003
+-rw-r--r-- 1 mth168 supergroup  120 Jul 22 15:38 part-i-00004
+-rw-r--r-- 1 mth168 supergroup  120 Jul 22 15:38 part-i-00005
+-rw-r--r-- 1 mth168 supergroup  120 Jul 22 15:38 part-i-00006
+-rw-r--r-- 1 mth168 supergroup  120 Jul 22 15:38 part-i-00007
+-rw-r--r-- 1 mth168 supergroup  120 Jul 22 15:38 part-i-00008
+-rw-r--r-- 1 mth168 supergroup  120 Jul 22 15:38 part-i-00009
+-rw-r--r-- 1 mth168 supergroup  120 Jul 22 15:38 part-i-00010
+-rw-r--r-- 1 mth168 supergroup  120 Jul 22 15:38 part-i-00011
+-rw-r--r-- 1 mth168 supergroup  120 Jul 22 15:38 part-i-00012
+-rw-r--r-- 1 mth168 supergroup  120 Jul 22 15:38 part-i-00013
+-rw-r--r-- 1 mth168 supergroup  120 Jul 22 15:38 part-i-00014
+-rw-r--r-- 1 mth168 supergroup  120 Jul 22 15:38 part-i-00015
+~ $ hdfs dfs -copyFromLocal /tmp/data/helloworld /user/$NAME/helloworld
+~ $ hdfs dfs -ls /user/$NAME/helloworld/
+Found 16 items
+-rw-r--r--   3 mth168 mth168        120 2025-07-22 15:39 /user/mth168/helloworld/part-i-00000
+-rw-r--r--   3 mth168 mth168        120 2025-07-22 15:39 /user/mth168/helloworld/part-i-00001
+-rw-r--r--   3 mth168 mth168        120 2025-07-22 15:39 /user/mth168/helloworld/part-i-00002
+-rw-r--r--   3 mth168 mth168        120 2025-07-22 15:39 /user/mth168/helloworld/part-i-00003
+-rw-r--r--   3 mth168 mth168        120 2025-07-22 15:39 /user/mth168/helloworld/part-i-00004
+-rw-r--r--   3 mth168 mth168        120 2025-07-22 15:39 /user/mth168/helloworld/part-i-00005
+-rw-r--r--   3 mth168 mth168        120 2025-07-22 15:39 /user/mth168/helloworld/part-i-00006
+-rw-r--r--   3 mth168 mth168        120 2025-07-22 15:39 /user/mth168/helloworld/part-i-00007
+-rw-r--r--   3 mth168 mth168        120 2025-07-22 15:39 /user/mth168/helloworld/part-i-00008
+-rw-r--r--   3 mth168 mth168        120 2025-07-22 15:39 /user/mth168/helloworld/part-i-00009
+-rw-r--r--   3 mth168 mth168        120 2025-07-22 15:39 /user/mth168/helloworld/part-i-00010
+-rw-r--r--   3 mth168 mth168        120 2025-07-22 15:39 /user/mth168/helloworld/part-i-00011
+-rw-r--r--   3 mth168 mth168        120 2025-07-22 15:39 /user/mth168/helloworld/part-i-00012
+-rw-r--r--   3 mth168 mth168        120 2025-07-22 15:39 /user/mth168/helloworld/part-i-00013
+-rw-r--r--   3 mth168 mth168        120 2025-07-22 15:39 /user/mth168/helloworld/part-i-00014
+-rw-r--r--   3 mth168 mth168        120 2025-07-22 15:39 /user/mth168/helloworld/part-i-00015
+~ $ hdfs dfs -ls /user/$NAME/
+Found 1 items
+drwxr-xr-x   - mth168 mth168          0 2025-07-22 15:39 /user/mth168/helloworld
+~ $ hdfs dfs -ls /user/$NAME/helloworld/part-i-00000.
+ls: `/user/mth168/helloworld/part-i-00000.': No such file or directory
+~ $ hdfs dfs -ls /user/$NAME/helloworld/part-i-00000
+-rw-r--r--   3 mth168 mth168        120 2025-07-22 15:39 /user/mth168/helloworld/part-i-00000
+~ $ hdfs dfs cat /user/$NAME/helloworld/part-i-00000
+cat: Unknown command
+Did you mean -cat?  This command begins with a dash.
+Usage: hadoop fs [generic options]
+        [-appendToFile <localsrc> ... <dst>]
+        [-cat [-ignoreCrc] <src> ...]
+        [-checksum [-v] <src> ...]
+        [-chgrp [-R] GROUP PATH...]
+        [-chmod [-R] <MODE[,MODE]... | OCTALMODE> PATH...]
+        [-chown [-R] [OWNER][:[GROUP]] PATH...]
+        [-concat <target path> <src path> <src path> ...]
+        [-copyFromLocal [-f] [-p] [-l] [-d] [-t <thread count>] [-q <thread pool queue size>] <localsrc> ... <dst>]
+        [-copyToLocal [-f] [-p] [-crc] [-ignoreCrc] [-t <thread count>] [-q <thread pool queue size>] <src> ... <localdst>]
+        [-count [-q] [-h] [-v] [-t [<storage type>]] [-u] [-x] [-e] [-s] <path> ...]
+        [-cp [-f] [-p | -p[topax]] [-d] [-t <thread count>] [-q <thread pool queue size>] <src> ... <dst>]
+        [-createSnapshot <snapshotDir> [<snapshotName>]]
+        [-deleteSnapshot <snapshotDir> <snapshotName>]
+        [-df [-h] [<path> ...]]
+        [-du [-s] [-h] [-v] [-x] <path> ...]
+        [-expunge [-immediate] [-fs <path>]]
+        [-find <path> ... <expression> ...]
+        [-get [-f] [-p] [-crc] [-ignoreCrc] [-t <thread count>] [-q <thread pool queue size>] <src> ... <localdst>]
+        [-getfacl [-R] <path>]
+        [-getfattr [-R] {-n name | -d} [-e en] <path>]
+        [-getmerge [-nl] [-skip-empty-file] <src> <localdst>]
+        [-head <file>]
+        [-help [cmd ...]]
+        [-ls [-C] [-d] [-h] [-q] [-R] [-t] [-S] [-r] [-u] [-e] [<path> ...]]
+        [-mkdir [-p] <path> ...]
+        [-moveFromLocal [-f] [-p] [-l] [-d] <localsrc> ... <dst>]
+        [-moveToLocal <src> <localdst>]
+        [-mv <src> ... <dst>]
+        [-put [-f] [-p] [-l] [-d] [-t <thread count>] [-q <thread pool queue size>] <localsrc> ... <dst>]
+        [-renameSnapshot <snapshotDir> <oldName> <newName>]
+        [-rm [-f] [-r|-R] [-skipTrash] [-safely] <src> ...]
+        [-rmdir [--ignore-fail-on-non-empty] <dir> ...]
+        [-setfacl [-R] [{-b|-k} {-m|-x <acl_spec>} <path>]|[--set <acl_spec> <path>]]
+        [-setfattr {-n name [-v value] | -x name} <path>]
+        [-setrep [-R] [-w] <rep> <path> ...]
+        [-stat [format] <path> ...]
+        [-tail [-f] [-s <sleep interval>] <file>]
+        [-test -[defswrz] <path>]
+        [-text [-ignoreCrc] <src> ...]
+        [-touch [-a] [-m] [-t TIMESTAMP (yyyyMMdd:HHmmss) ] [-c] <path> ...]
+        [-touchz <path> ...]
+        [-truncate [-w] <length> <path> ...]
+        [-usage [cmd ...]]
+
+Generic options supported are:
+-conf <configuration file>        specify an application configuration file
+-D <property=value>               define a value for a given property
+-fs <file:///|hdfs://namenode:port> specify default filesystem URL to use, overrides 'fs.defaultFS' property from configurations.
+-jt <local|resourcemanager:port>  specify a ResourceManager
+-files <file1,...>                specify a comma-separated list of files to be copied to the map reduce cluster
+-libjars <jar1,...>               specify a comma-separated list of jar files to be included in the classpath
+-archives <archive1,...>          specify a comma-separated list of archives to be unarchived on the compute machines
+
+The general command line syntax is:
+command [genericOptions] [commandOptions]
+
+~ $ hdfs dfs -cat /user/$NAME/helloworld/part-i-00000
+Hello world
+Hello world
+Hello world
+Hello world
+Hello world
+Hello world
+Hello world
+Hello world
+Hello world
+Hello world
+~ $ hdfs fsck /user/$NAME/helloworld/part-i-00000 -files -blocks -locations
+Connecting to namenode via http://hdfs-namenode-0.hdfs-namenode.hadoop.svc.cluster.local:9870/fsck?ugi=mth168&files=1&blocks=1&locations=1&path=%2Fuser%2Fmth168%2Fhelloworld%2Fpart-i-00000
+FSCK started by mth168 (auth:SIMPLE) from /10.244.9.29 for path /user/mth168/helloworld/part-i-00000 at Tue Jul 22 15:42:43 NZST 2025
+
+/user/mth168/helloworld/part-i-00000 120 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-1539202116-10.244.3.13-1751947251462:blk_1073743666_2842 len=120 Live_repl=3  [DatanodeInfoWithStorage[10.244.5.7:9866,DS-e1cdd95a-e583-4a96-a6e1-a6e02dc1672c,DISK], DatanodeInfoWithStorage[10.244.3.8:9866,DS-eacd4d63-1adc-498e-858f-daab2dc173c5,DISK], DatanodeInfoWithStorage[10.244.4.8:9866,DS-f2aefc94-d6f4-411e-b4e6-af77fc07aac0,DISK]]
+
+
+Status: HEALTHY
+ Number of data-nodes:  3
+ Number of racks:               1
+ Total dirs:                    0
+ Total symlinks:                0
+
+Replicated Blocks:
+ Total size:    120 B
+ Total files:   1
+ Total blocks (validated):      1 (avg. block size 120 B)
+ Minimally replicated blocks:   1 (100.0 %)
+ Over-replicated blocks:        0 (0.0 %)
+ Under-replicated blocks:       0 (0.0 %)
+ Mis-replicated blocks:         0 (0.0 %)
+ Default replication factor:    3
+ Average block replication:     3.0
+ Missing blocks:                0
+ Corrupt blocks:                0
+ Missing replicas:              0 (0.0 %)
+ Blocks queued for replication: 0
+
+Erasure Coded Block Groups:
+ Total size:    0 B
+ Total files:   0
+ Total block groups (validated):        0
+ Minimally erasure-coded block groups:  0
+ Over-erasure-coded block groups:       0
+ Under-erasure-coded block groups:      0
+ Unsatisfactory placement block groups: 0
+ Average block group size:      0.0
+ Missing block groups:          0
+ Corrupt block groups:          0
+ Missing internal blocks:       0
+ Blocks queued for replication: 0
+FSCK ended at Tue Jul 22 15:42:43 NZST 2025 in 0 milliseconds
+
+
+The filesystem under path '/user/mth168/helloworld/part-i-00000' is HEALTHY
+~ $ hdfs fsck /user/$NAME/helloworld -files -blocks -locations
+Connecting to namenode via http://hdfs-namenode-0.hdfs-namenode.hadoop.svc.cluster.local:9870/fsck?ugi=mth168&files=1&blocks=1&locations=1&path=%2Fuser%2Fmth168%2Fhelloworld
+FSCK started by mth168 (auth:SIMPLE) from /10.244.9.29 for path /user/mth168/helloworld at Tue Jul 22 15:45:00 NZST 2025
+
+/user/mth168/helloworld <dir>
+/user/mth168/helloworld/part-i-00000 120 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-1539202116-10.244.3.13-1751947251462:blk_1073743666_2842 len=120 Live_repl=3  [DatanodeInfoWithStorage[10.244.5.7:9866,DS-e1cdd95a-e583-4a96-a6e1-a6e02dc1672c,DISK], DatanodeInfoWithStorage[10.244.3.8:9866,DS-eacd4d63-1adc-498e-858f-daab2dc173c5,DISK], DatanodeInfoWithStorage[10.244.4.8:9866,DS-f2aefc94-d6f4-411e-b4e6-af77fc07aac0,DISK]]
+
+/user/mth168/helloworld/part-i-00001 120 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-1539202116-10.244.3.13-1751947251462:blk_1073743670_2846 len=120 Live_repl=3  [DatanodeInfoWithStorage[10.244.3.8:9866,DS-eacd4d63-1adc-498e-858f-daab2dc173c5,DISK], DatanodeInfoWithStorage[10.244.4.8:9866,DS-f2aefc94-d6f4-411e-b4e6-af77fc07aac0,DISK], DatanodeInfoWithStorage[10.244.5.7:9866,DS-e1cdd95a-e583-4a96-a6e1-a6e02dc1672c,DISK]]
+
+/user/mth168/helloworld/part-i-00002 120 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-1539202116-10.244.3.13-1751947251462:blk_1073743662_2838 len=120 Live_repl=3  [DatanodeInfoWithStorage[10.244.4.8:9866,DS-f2aefc94-d6f4-411e-b4e6-af77fc07aac0,DISK], DatanodeInfoWithStorage[10.244.5.7:9866,DS-e1cdd95a-e583-4a96-a6e1-a6e02dc1672c,DISK], DatanodeInfoWithStorage[10.244.3.8:9866,DS-eacd4d63-1adc-498e-858f-daab2dc173c5,DISK]]
+
+/user/mth168/helloworld/part-i-00003 120 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-1539202116-10.244.3.13-1751947251462:blk_1073743673_2849 len=120 Live_repl=3  [DatanodeInfoWithStorage[10.244.4.8:9866,DS-f2aefc94-d6f4-411e-b4e6-af77fc07aac0,DISK], DatanodeInfoWithStorage[10.244.5.7:9866,DS-e1cdd95a-e583-4a96-a6e1-a6e02dc1672c,DISK], DatanodeInfoWithStorage[10.244.3.8:9866,DS-eacd4d63-1adc-498e-858f-daab2dc173c5,DISK]]
+
+/user/mth168/helloworld/part-i-00004 120 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-1539202116-10.244.3.13-1751947251462:blk_1073743661_2837 len=120 Live_repl=3  [DatanodeInfoWithStorage[10.244.3.8:9866,DS-eacd4d63-1adc-498e-858f-daab2dc173c5,DISK], DatanodeInfoWithStorage[10.244.4.8:9866,DS-f2aefc94-d6f4-411e-b4e6-af77fc07aac0,DISK], DatanodeInfoWithStorage[10.244.5.7:9866,DS-e1cdd95a-e583-4a96-a6e1-a6e02dc1672c,DISK]]
+
+/user/mth168/helloworld/part-i-00005 120 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-1539202116-10.244.3.13-1751947251462:blk_1073743667_2843 len=120 Live_repl=3  [DatanodeInfoWithStorage[10.244.5.7:9866,DS-e1cdd95a-e583-4a96-a6e1-a6e02dc1672c,DISK], DatanodeInfoWithStorage[10.244.3.8:9866,DS-eacd4d63-1adc-498e-858f-daab2dc173c5,DISK], DatanodeInfoWithStorage[10.244.4.8:9866,DS-f2aefc94-d6f4-411e-b4e6-af77fc07aac0,DISK]]
+
+/user/mth168/helloworld/part-i-00006 120 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-1539202116-10.244.3.13-1751947251462:blk_1073743668_2844 len=120 Live_repl=3  [DatanodeInfoWithStorage[10.244.3.8:9866,DS-eacd4d63-1adc-498e-858f-daab2dc173c5,DISK], DatanodeInfoWithStorage[10.244.5.7:9866,DS-e1cdd95a-e583-4a96-a6e1-a6e02dc1672c,DISK], DatanodeInfoWithStorage[10.244.4.8:9866,DS-f2aefc94-d6f4-411e-b4e6-af77fc07aac0,DISK]]
+
+/user/mth168/helloworld/part-i-00007 120 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-1539202116-10.244.3.13-1751947251462:blk_1073743671_2847 len=120 Live_repl=3  [DatanodeInfoWithStorage[10.244.5.7:9866,DS-e1cdd95a-e583-4a96-a6e1-a6e02dc1672c,DISK], DatanodeInfoWithStorage[10.244.4.8:9866,DS-f2aefc94-d6f4-411e-b4e6-af77fc07aac0,DISK], DatanodeInfoWithStorage[10.244.3.8:9866,DS-eacd4d63-1adc-498e-858f-daab2dc173c5,DISK]]
+
+/user/mth168/helloworld/part-i-00008 120 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-1539202116-10.244.3.13-1751947251462:blk_1073743669_2845 len=120 Live_repl=3  [DatanodeInfoWithStorage[10.244.4.8:9866,DS-f2aefc94-d6f4-411e-b4e6-af77fc07aac0,DISK], DatanodeInfoWithStorage[10.244.3.8:9866,DS-eacd4d63-1adc-498e-858f-daab2dc173c5,DISK], DatanodeInfoWithStorage[10.244.5.7:9866,DS-e1cdd95a-e583-4a96-a6e1-a6e02dc1672c,DISK]]
+
+/user/mth168/helloworld/part-i-00009 120 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-1539202116-10.244.3.13-1751947251462:blk_1073743664_2840 len=120 Live_repl=3  [DatanodeInfoWithStorage[10.244.3.8:9866,DS-eacd4d63-1adc-498e-858f-daab2dc173c5,DISK], DatanodeInfoWithStorage[10.244.5.7:9866,DS-e1cdd95a-e583-4a96-a6e1-a6e02dc1672c,DISK], DatanodeInfoWithStorage[10.244.4.8:9866,DS-f2aefc94-d6f4-411e-b4e6-af77fc07aac0,DISK]]
+
+/user/mth168/helloworld/part-i-00010 120 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-1539202116-10.244.3.13-1751947251462:blk_1073743665_2841 len=120 Live_repl=3  [DatanodeInfoWithStorage[10.244.5.7:9866,DS-e1cdd95a-e583-4a96-a6e1-a6e02dc1672c,DISK], DatanodeInfoWithStorage[10.244.3.8:9866,DS-eacd4d63-1adc-498e-858f-daab2dc173c5,DISK], DatanodeInfoWithStorage[10.244.4.8:9866,DS-f2aefc94-d6f4-411e-b4e6-af77fc07aac0,DISK]]
+
+/user/mth168/helloworld/part-i-00011 120 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-1539202116-10.244.3.13-1751947251462:blk_1073743663_2839 len=120 Live_repl=3  [DatanodeInfoWithStorage[10.244.4.8:9866,DS-f2aefc94-d6f4-411e-b4e6-af77fc07aac0,DISK], DatanodeInfoWithStorage[10.244.3.8:9866,DS-eacd4d63-1adc-498e-858f-daab2dc173c5,DISK], DatanodeInfoWithStorage[10.244.5.7:9866,DS-e1cdd95a-e583-4a96-a6e1-a6e02dc1672c,DISK]]
+
+/user/mth168/helloworld/part-i-00012 120 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-1539202116-10.244.3.13-1751947251462:blk_1073743672_2848 len=120 Live_repl=3  [DatanodeInfoWithStorage[10.244.4.8:9866,DS-f2aefc94-d6f4-411e-b4e6-af77fc07aac0,DISK], DatanodeInfoWithStorage[10.244.5.7:9866,DS-e1cdd95a-e583-4a96-a6e1-a6e02dc1672c,DISK], DatanodeInfoWithStorage[10.244.3.8:9866,DS-eacd4d63-1adc-498e-858f-daab2dc173c5,DISK]]
+
+/user/mth168/helloworld/part-i-00013 120 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-1539202116-10.244.3.13-1751947251462:blk_1073743659_2835 len=120 Live_repl=3  [DatanodeInfoWithStorage[10.244.3.8:9866,DS-eacd4d63-1adc-498e-858f-daab2dc173c5,DISK], DatanodeInfoWithStorage[10.244.4.8:9866,DS-f2aefc94-d6f4-411e-b4e6-af77fc07aac0,DISK], DatanodeInfoWithStorage[10.244.5.7:9866,DS-e1cdd95a-e583-4a96-a6e1-a6e02dc1672c,DISK]]
+
+/user/mth168/helloworld/part-i-00014 120 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-1539202116-10.244.3.13-1751947251462:blk_1073743660_2836 len=120 Live_repl=3  [DatanodeInfoWithStorage[10.244.4.8:9866,DS-f2aefc94-d6f4-411e-b4e6-af77fc07aac0,DISK], DatanodeInfoWithStorage[10.244.3.8:9866,DS-eacd4d63-1adc-498e-858f-daab2dc173c5,DISK], DatanodeInfoWithStorage[10.244.5.7:9866,DS-e1cdd95a-e583-4a96-a6e1-a6e02dc1672c,DISK]]
+
+/user/mth168/helloworld/part-i-00015 120 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-1539202116-10.244.3.13-1751947251462:blk_1073743674_2850 len=120 Live_repl=3  [DatanodeInfoWithStorage[10.244.5.7:9866,DS-e1cdd95a-e583-4a96-a6e1-a6e02dc1672c,DISK], DatanodeInfoWithStorage[10.244.3.8:9866,DS-eacd4d63-1adc-498e-858f-daab2dc173c5,DISK], DatanodeInfoWithStorage[10.244.4.8:9866,DS-f2aefc94-d6f4-411e-b4e6-af77fc07aac0,DISK]]
+
+
+Status: HEALTHY
+ Number of data-nodes:  3
+ Number of racks:               1
+ Total dirs:                    1
+ Total symlinks:                0
+
+Replicated Blocks:
+ Total size:    1920 B
+ Total files:   16
+ Total blocks (validated):      16 (avg. block size 120 B)
+ Minimally replicated blocks:   16 (100.0 %)
+ Over-replicated blocks:        0 (0.0 %)
+ Under-replicated blocks:       0 (0.0 %)
+ Mis-replicated blocks:         0 (0.0 %)
+ Default replication factor:    3
+ Average block replication:     3.0
+ Missing blocks:                0
+ Corrupt blocks:                0
+ Missing replicas:              0 (0.0 %)
+ Blocks queued for replication: 0
+
+Erasure Coded Block Groups:
+ Total size:    0 B
+ Total files:   0
+ Total block groups (validated):        0
+ Minimally erasure-coded block groups:  0
+ Over-erasure-coded block groups:       0
+ Under-erasure-coded block groups:      0
+ Unsatisfactory placement block groups: 0
+ Average block group size:      0.0
+ Missing block groups:          0
+ Corrupt block groups:          0
+ Missing internal blocks:       0
+ Blocks queued for replication: 0
+FSCK ended at Tue Jul 22 15:45:00 NZST 2025 in 1 milliseconds
+
+
+The filesystem under path '/user/mth168/helloworld' is HEALTHY
