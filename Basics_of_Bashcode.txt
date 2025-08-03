@@ -1,0 +1,245 @@
+~ $ pwd
+/home/mth168
+~ $ ls
+Untitled.ipynb  abc123  bash.sh  notebook.ipynb
+~ $ ls -al
+total 33
+drwx------ 2 mth168 supergroup     0 Jul 17 12:30 .
+drwxr-xr-x 1 root   root        4096 Jul 18 14:27 ..
+-rwx------ 1 mth168 supergroup   627 Jul 17 12:47 .bash_history
+-rw-r--r-- 1 root   root        3842 Jul 18 14:27 .bashrc
+drwx------ 2 mth168 supergroup     0 Jul 17 12:34 .ipynb_checkpoints
+drwx------ 2 mth168 supergroup     0 Jul 17 12:30 .jupyter
+-rwx------ 1 mth168 supergroup   617 Jul 17 12:36 Untitled.ipynb
+drwx------ 2 mth168 supergroup     0 Jul 17 12:44 abc123
+-rwx------ 1 mth168 supergroup   974 Jul 17 12:38 bash.sh
+-rwx------ 1 mth168 supergroup 21562 Jul 17 12:52 notebook.ipynb
+~ $ ls -1
+Untitled.ipynb
+abc123
+bash.sh
+notebook.ipynb
+~ $ cd .
+~ $ pwd; ls -al
+/home/mth168
+total 33
+drwx------ 2 mth168 supergroup     0 Jul 17 12:30 .
+drwxr-xr-x 1 root   root        4096 Jul 18 14:27 ..
+-rwx------ 1 mth168 supergroup   627 Jul 17 12:47 .bash_history
+-rw-r--r-- 1 root   root        3842 Jul 18 14:27 .bashrc
+drwx------ 2 mth168 supergroup     0 Jul 17 12:34 .ipynb_checkpoints
+drwx------ 2 mth168 supergroup     0 Jul 17 12:30 .jupyter
+-rwx------ 1 mth168 supergroup   617 Jul 17 12:36 Untitled.ipynb
+drwx------ 2 mth168 supergroup     0 Jul 17 12:44 abc123
+-rwx------ 1 mth168 supergroup   974 Jul 17 12:38 bash.sh
+-rwx------ 1 mth168 supergroup 21562 Jul 17 12:52 notebook.ipynb
+~ $ cd ..
+/home $ pwd; ls -al
+/home
+total 24
+drwxr-xr-x 1 root   root       4096 Jul 18 14:27 .
+drwxr-xr-x 1 root   root       4096 Jul 18 14:27 ..
+drwxr-xr-x 2 hadoop supergroup 4096 Apr 28 15:42 hadoop
+drwxr-xr-x 2 hdfs   supergroup 4096 Apr 28 15:42 hdfs
+drwxr-xr-x 2 mapred supergroup 4096 Apr 28 15:42 mapred
+drwx------ 2 mth168 supergroup    0 Jul 17 12:30 mth168
+drwxr-xr-x 2 yarn   supergroup 4096 Apr 28 15:42 yarn
+/home $ cd /
+/ $ pwd; ls -al
+/
+total 72
+drwxr-xr-x   1 root root 4096 Jul 18 14:27 .
+drwxr-xr-x   1 root root 4096 Jul 18 14:27 ..
+lrwxrwxrwx   1 root root    7 Apr  4 15:05 bin -> usr/bin
+drwxr-xr-x   2 root root 4096 Apr 15  2020 boot
+drwxr-xr-x   5 root root  360 Jul 18 14:27 dev
+-rwxrwxr-x   1 root root 3952 Mar  5 15:50 entrypoint.sh
+drwxr-xr-x   1 root root 4096 May  5 22:38 etc
+-rwxr-xr-x   1 root root 2710 Mar  5 14:52 functions.sh
+drwxr-xr-x   2 root root 4096 Apr 28 15:49 hadoop-data
+drwxr-xr-x   1 root root 4096 Jul 18 14:27 home
+lrwxrwxrwx   1 root root    7 Apr  4 15:05 lib -> usr/lib
+drwxr-xr-x   2 root root 4096 Apr  4 15:05 media
+drwxr-xr-x   2 root root 4096 Apr  4 15:05 mnt
+drwxr-xr-x   1 root root 4096 Apr 28 16:49 opt
+dr-xr-xr-x 386 root root    0 Jul 18 14:27 proc
+drwx------   1 root root 4096 May  5 23:06 root
+drwxr-xr-x   1 root root 4096 Jul 18 14:27 run
+lrwxrwxrwx   1 root root    8 Apr  4 15:05 sbin -> usr/sbin
+drwxr-xr-x   2 root root 4096 Apr  4 15:05 srv
+dr-xr-xr-x  12 root root    0 Jul 18 14:27 sys
+drwxrwxrwt   1 root root 4096 Jul 18 14:28 tmp
+drwxr-xr-x   1 root root 4096 May  5 23:06 usr
+drwxr-xr-x   1 root root 4096 Apr  4 15:11 var
+/ $ cd ~
+~ $ pwd; ls -al
+/home/mth168
+total 33
+drwx------ 2 mth168 supergroup     0 Jul 17 12:30 .
+drwxr-xr-x 1 root   root        4096 Jul 18 14:27 ..
+-rwx------ 1 mth168 supergroup   627 Jul 17 12:47 .bash_history
+-rw-r--r-- 1 root   root        3842 Jul 18 14:27 .bashrc
+drwx------ 2 mth168 supergroup     0 Jul 17 12:34 .ipynb_checkpoints
+drwx------ 2 mth168 supergroup     0 Jul 17 12:30 .jupyter
+-rwx------ 1 mth168 supergroup   617 Jul 17 12:36 Untitled.ipynb
+drwx------ 2 mth168 supergroup     0 Jul 17 12:44 abc123
+-rwx------ 1 mth168 supergroup   974 Jul 17 12:38 bash.sh
+-rwx------ 1 mth168 supergroup 21562 Jul 17 12:52 notebook.ipynb
+~ $ mkdir temp
+~ $ mkdir -p something/nested
+~ $ ls -al
+total 33
+drwx------ 2 mth168 supergroup     0 Jul 17 12:30 .
+drwxr-xr-x 1 root   root        4096 Jul 18 14:27 ..
+-rwx------ 1 mth168 supergroup   627 Jul 17 12:47 .bash_history
+-rw-r--r-- 1 root   root        3842 Jul 18 14:27 .bashrc
+drwx------ 2 mth168 supergroup     0 Jul 17 12:34 .ipynb_checkpoints
+drwx------ 2 mth168 supergroup     0 Jul 17 12:30 .jupyter
+-rwx------ 1 mth168 supergroup   617 Jul 17 12:36 Untitled.ipynb
+drwx------ 2 mth168 supergroup     0 Jul 17 12:44 abc123
+-rwx------ 1 mth168 supergroup   974 Jul 17 12:38 bash.sh
+-rwx------ 1 mth168 supergroup 21562 Jul 17 12:52 notebook.ipynb
+drwx------ 2 mth168 supergroup     0 Jul 18 14:52 something
+drwx------ 2 mth168 supergroup     0 Jul 18 14:49 temp
+~ $ ls -al something
+total 0
+drwx------ 2 mth168 supergroup 0 Jul 18 14:52 .
+drwx------ 2 mth168 supergroup 0 Jul 17 12:30 ..
+drwx------ 2 mth168 supergroup 0 Jul 18 14:52 nested
+~ $ mv temp temporary
+~ $ ls -al
+total 33
+drwx------ 2 mth168 supergroup     0 Jul 17 12:30 .
+drwxr-xr-x 1 root   root        4096 Jul 18 14:27 ..
+-rwx------ 1 mth168 supergroup   627 Jul 17 12:47 .bash_history
+-rw-r--r-- 1 root   root        3842 Jul 18 14:27 .bashrc
+drwx------ 2 mth168 supergroup     0 Jul 17 12:34 .ipynb_checkpoints
+drwx------ 2 mth168 supergroup     0 Jul 17 12:30 .jupyter
+-rwx------ 1 mth168 supergroup   617 Jul 17 12:36 Untitled.ipynb
+drwx------ 2 mth168 supergroup     0 Jul 17 12:44 abc123
+-rwx------ 1 mth168 supergroup   974 Jul 17 12:38 bash.sh
+-rwx------ 1 mth168 supergroup 21562 Jul 17 12:52 notebook.ipynb
+drwx------ 2 mth168 supergroup     0 Jul 18 14:52 something
+drwx------ 2 mth168 supergroup     0 Jul 18 14:49 temporary
+~ $ mv something/nested ./
+~ $ ls -al
+total 33
+drwx------ 2 mth168 supergroup     0 Jul 17 12:30 .
+drwxr-xr-x 1 root   root        4096 Jul 18 14:27 ..
+-rwx------ 1 mth168 supergroup   627 Jul 17 12:47 .bash_history
+-rw-r--r-- 1 root   root        3842 Jul 18 14:27 .bashrc
+drwx------ 2 mth168 supergroup     0 Jul 17 12:34 .ipynb_checkpoints
+drwx------ 2 mth168 supergroup     0 Jul 17 12:30 .jupyter
+-rwx------ 1 mth168 supergroup   617 Jul 17 12:36 Untitled.ipynb
+drwx------ 2 mth168 supergroup     0 Jul 17 12:44 abc123
+-rwx------ 1 mth168 supergroup   974 Jul 17 12:38 bash.sh
+drwx------ 2 mth168 supergroup     0 Jul 18 14:52 nested
+-rwx------ 1 mth168 supergroup 21562 Jul 17 12:52 notebook.ipynb
+drwx------ 2 mth168 supergroup     0 Jul 18 14:52 something
+drwx------ 2 mth168 supergroup     0 Jul 18 14:49 temporary
+~ $ ls -al something
+total 0
+drwx------ 2 mth168 supergroup 0 Jul 18 14:52 .
+drwx------ 2 mth168 supergroup 0 Jul 17 12:30 ..
+~ $ rm -r temporary something nested
+~ $ ls -al
+total 33
+drwx------ 2 mth168 supergroup     0 Jul 17 12:30 .
+drwxr-xr-x 1 root   root        4096 Jul 18 14:27 ..
+-rwx------ 1 mth168 supergroup   627 Jul 17 12:47 .bash_history
+-rw-r--r-- 1 root   root        3842 Jul 18 14:27 .bashrc
+drwx------ 2 mth168 supergroup     0 Jul 17 12:34 .ipynb_checkpoints
+drwx------ 2 mth168 supergroup     0 Jul 17 12:30 .jupyter
+-rwx------ 1 mth168 supergroup   617 Jul 17 12:36 Untitled.ipynb
+drwx------ 2 mth168 supergroup     0 Jul 17 12:44 abc123
+-rwx------ 1 mth168 supergroup   974 Jul 17 12:38 bash.sh
+-rwx------ 1 mth168 supergroup 21562 Jul 17 12:52 notebook.ipynb
+~ $ touch empty.csv
+~ $ echo "hello world" > hello.csv
+~ $ ls -al
+total 33
+drwx------ 2 mth168 supergroup     0 Jul 17 12:30 .
+drwxr-xr-x 1 root   root        4096 Jul 18 14:27 ..
+-rwx------ 1 mth168 supergroup   627 Jul 17 12:47 .bash_history
+-rw-r--r-- 1 root   root        3842 Jul 18 14:27 .bashrc
+drwx------ 2 mth168 supergroup     0 Jul 17 12:34 .ipynb_checkpoints
+drwx------ 2 mth168 supergroup     0 Jul 17 12:30 .jupyter
+-rwx------ 1 mth168 supergroup   617 Jul 17 12:36 Untitled.ipynb
+drwx------ 2 mth168 supergroup     0 Jul 17 12:44 abc123
+-rwx------ 1 mth168 supergroup   974 Jul 17 12:38 bash.sh
+-rwx------ 1 mth168 supergroup     0 Jul 18 14:58 empty.csv
+-rwx------ 1 mth168 supergroup    12 Jul 18 14:58 hello.csv
+-rwx------ 1 mth168 supergroup 21562 Jul 17 12:52 notebook.ipynb
+~ $ cat empty.csv
+~ $ cat hello.csv
+hello world
+~ $ mv hello.csv world.csv
+~ $ ls -al
+total 33
+drwx------ 2 mth168 supergroup     0 Jul 17 12:30 .
+drwxr-xr-x 1 root   root        4096 Jul 18 14:27 ..
+-rwx------ 1 mth168 supergroup   627 Jul 17 12:47 .bash_history
+-rw-r--r-- 1 root   root        3842 Jul 18 14:27 .bashrc
+drwx------ 2 mth168 supergroup     0 Jul 17 12:34 .ipynb_checkpoints
+drwx------ 2 mth168 supergroup     0 Jul 17 12:30 .jupyter
+-rwx------ 1 mth168 supergroup   617 Jul 17 12:36 Untitled.ipynb
+drwx------ 2 mth168 supergroup     0 Jul 17 12:44 abc123
+-rwx------ 1 mth168 supergroup   974 Jul 17 12:38 bash.sh
+-rwx------ 1 mth168 supergroup     0 Jul 18 14:58 empty.csv
+-rwx------ 1 mth168 supergroup 21562 Jul 17 12:52 notebook.ipynb
+-rwx------ 1 mth168 supergroup    12 Jul 18 14:58 world.csv
+~ $ cp world.csv copy.csv
+~ $ ls -al
+total 34
+drwx------ 2 mth168 supergroup     0 Jul 17 12:30 .
+drwxr-xr-x 1 root   root        4096 Jul 18 14:27 ..
+-rwx------ 1 mth168 supergroup   627 Jul 17 12:47 .bash_history
+-rw-r--r-- 1 root   root        3842 Jul 18 14:27 .bashrc
+drwx------ 2 mth168 supergroup     0 Jul 17 12:34 .ipynb_checkpoints
+drwx------ 2 mth168 supergroup     0 Jul 17 12:30 .jupyter
+-rwx------ 1 mth168 supergroup   617 Jul 17 12:36 Untitled.ipynb
+drwx------ 2 mth168 supergroup     0 Jul 17 12:44 abc123
+-rwx------ 1 mth168 supergroup   974 Jul 17 12:38 bash.sh
+-rwx------ 1 mth168 supergroup    12 Jul 18 16:10 copy.csv
+-rwx------ 1 mth168 supergroup     0 Jul 18 14:58 empty.csv
+-rwx------ 1 mth168 supergroup 21562 Jul 17 12:52 notebook.ipynb
+-rwx------ 1 mth168 supergroup    12 Jul 18 14:58 world.csv
+~ $ cat *.csv
+hello world
+hello world
+~ $ rm empty.csv world.csv copy.csv
+~ $ NAME=abc123
+~ $ echo $NAME
+abc123
+~ $ mkdir -p $NAME/data
+~ $ ls -al
+total 33
+drwx------ 2 mth168 supergroup     0 Jul 17 12:30 .
+drwxr-xr-x 1 root   root        4096 Jul 18 14:27 ..
+-rwx------ 1 mth168 supergroup   627 Jul 17 12:47 .bash_history
+-rw-r--r-- 1 root   root        3842 Jul 18 14:27 .bashrc
+drwx------ 2 mth168 supergroup     0 Jul 17 12:34 .ipynb_checkpoints
+drwx------ 2 mth168 supergroup     0 Jul 17 12:30 .jupyter
+-rwx------ 1 mth168 supergroup   617 Jul 17 12:36 Untitled.ipynb
+drwx------ 2 mth168 supergroup     0 Jul 17 12:44 abc123
+-rwx------ 1 mth168 supergroup   974 Jul 17 12:38 bash.sh
+-rwx------ 1 mth168 supergroup 21562 Jul 17 12:52 notebook.ipynb
+~ $ ls -al $NAME
+total 0
+drwx------ 2 mth168 supergroup 0 Jul 17 12:44 .
+drwx------ 2 mth168 supergroup 0 Jul 17 12:30 ..
+drwx------ 2 mth168 supergroup 0 Jul 17 12:44 data
+~ $ ls -al $NAME/data/
+total 1
+drwx------ 2 mth168 supergroup  0 Jul 17 12:44 .
+drwx------ 2 mth168 supergroup  0 Jul 17 12:44 ..
+-rwx------ 1 mth168 supergroup 12 Jul 17 12:44 hello.csv
+~ $ echo "hello world" > $NAME/data/hello.csv
+~ $ ls -al $NAME/data/
+total 1
+drwx------ 2 mth168 supergroup  0 Jul 17 12:44 .
+drwx------ 2 mth168 supergroup  0 Jul 17 12:44 ..
+-rwx------ 1 mth168 supergroup 12 Jul 18 16:15 hello.csv
+~ $ cat $NAME/data/*.csv
+hello world
+~ $ 
