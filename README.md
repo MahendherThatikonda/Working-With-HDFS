@@ -9,10 +9,3 @@ MapReduce — writing and executing Java-based MapReduce jobs
 Bash scripting — automating HDFS operations via shell commands
 Big Data fundamentals — distributed storage and parallel processing concepts
 Java — MapReduce API, input/output formatting
-
-
-Prerequisites
-
-Hadoop installed and running (single-node or cluster)
-Java JDK 8+
-Bash terminal
