@@ -8,4 +8,4 @@ HDFS — file system navigation, data ingestion, retrieval via CLI
 MapReduce — writing and executing Java-based MapReduce jobs
 Bash scripting — automating HDFS operations via shell commands
 Big Data fundamentals — distributed storage and parallel processing concepts
-Java — MapReduce API, input/output formatting
+Java — MapReduce API, input/output formatting.
